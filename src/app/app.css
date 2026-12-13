@@ -1,0 +1,5 @@
+/* App shell styles. Everything visual is expressed with Tailwind utilities;
+   this file only exists to hold shell-level tweaks. */
+:host {
+  display: block;
+}

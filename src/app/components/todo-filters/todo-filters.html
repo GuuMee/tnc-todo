@@ -1,0 +1,71 @@
+<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+  <div class="flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
+    @for (tab of tabs; track tab.value) {
+      <button
+        type="button"
+        (click)="store.setFilter(tab.value)"
+        [attr.aria-pressed]="store.filter() === tab.value"
+        [class]="
+          'inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition ' +
+          (store.filter() === tab.value
+            ? 'bg-slate-900 text-white shadow-sm'
+            : 'text-slate-600 hover:bg-slate-100')
+        "
+      >
+        {{ tab.label }}
+        <span
+          [class]="
+            'rounded-full px-1.5 py-0.5 text-[10px] font-bold ' +
+            (store.filter() === tab.value
+              ? 'bg-white/15 text-white'
+              : 'bg-slate-100 text-slate-500')
+          "
+        >
+          {{ countFor(tab.value) }}
+        </span>
+      </button>
+    }
+  </div>
+
+  <div class="flex items-center gap-2">
+    <div class="relative">
+      <span
+        class="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-400"
+        aria-hidden="true"
+      >
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+      </span>
+      <label for="todo-search" class="sr-only">Search tasks</label>
+      <input
+        id="todo-search"
+        type="search"
+        autocomplete="off"
+        placeholder="Search…"
+        [value]="store.query()"
+        (input)="onSearch($event)"
+        class="w-full rounded-xl border border-slate-200 bg-white py-2.5 pr-3 pl-9 text-sm text-slate-800 shadow-sm placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-500/10 focus:outline-none sm:w-48"
+      />
+    </div>
+
+    @if (store.completedCount() > 0) {
+      <button
+        type="button"
+        (click)="store.clearCompleted()"
+        class="whitespace-nowrap rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
+      >
+        Clear done
+      </button>
+    }
+  </div>
+</div>
